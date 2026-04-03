@@ -1,0 +1,37 @@
+{
+  "name": "lemonade-stand",
+  "displayName": "柠檬水小摊",
+  "version": "1.0.0",
+  "description": "放置类柠檬水经营游戏",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "cordova prepare",
+    "build": "cordova build android",
+    "build:release": "cordova build android --release",
+    "run": "cordova run android",
+    "clean": "cordova clean",
+    "test": "node tests/run-tests.js",
+    "lint": "node tests/lint-check.js"
+  },
+  "dependencies": {
+    "cordova-android": "^12.0.0",
+    "admob-plus-cordova": "^2.0.0",
+    "cordova-plugin-vibration": "^3.1.1",
+    "cordova-plugin-statusbar": "^4.0.0",
+    "cordova-plugin-splashscreen": "^6.0.2"
+  },
+  "devDependencies": {
+    "cordova": "^12.0.0"
+  },
+  "cordova": {
+    "plugins": {
+      "admob-plus-cordova": {},
+      "cordova-plugin-vibration": {},
+      "cordova-plugin-statusbar": {},
+      "cordova-plugin-splashscreen": {}
+    },
+    "platforms": [
+      "android"
+    ]
+  }
+}

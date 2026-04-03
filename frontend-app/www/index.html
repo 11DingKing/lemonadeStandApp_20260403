@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:; connect-src *;">
+    <title>柠檬水小摊</title>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <!-- 启动画面 -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-icon">🍋</div>
+            <h1>柠檬水小摊</h1>
+            <p>加载中...</p>
+            <div class="splash-loader"><div class="splash-loader-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- 主应用容器 -->
+    <div id="app" class="app-container" style="display:none;">
+        <!-- 顶部状态栏 -->
+        <header class="status-bar">
+            <div class="status-item">
+                <span class="status-icon">🪙</span>
+                <span id="coins-display" class="status-value">0</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">📅</span>
+                <span>第</span>
+                <span id="day-display" class="status-value">1</span>
+                <span>天</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">⭐</span>
+                <span id="reputation-display" class="status-value">50</span>
+            </div>
+        </header>
+
+        <!-- 天气信息 -->
+        <div class="weather-bar">
+            <span id="weather-icon">☀️</span>
+            <span id="weather-text">晴天 32°C</span>
+            <span class="weather-hint" id="weather-hint">适合卖柠檬水！</span>
+        </div>
+
+        <!-- 页面内容区 -->
+        <main class="content-area" id="content-area">
+            <!-- 主页面 -->
+            <section id="page-home" class="page active">
+                <!-- 配方卡片 -->
+                <div class="card recipe-card">
+                    <h2 class="card-title">🧪 配方调整</h2>
+                    <div class="recipe-grid">
+                        <div class="recipe-item">
+                            <span class="recipe-label">🍋 柠檬</span>
+                            <div class="recipe-control">
+                                <button class="btn-adjust btn-minus" data-ingredient="lemons" data-action="decrease">−</button>
+                                <span class="recipe-value" id="recipe-lemons">4</span>
+                                <button class="btn-adjust btn-plus" data-ingredient="lemons" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <div class="recipe-item">
+                            <span class="recipe-label">🍬 糖(勺)</span>
+                            <div class="recipe-control">
+                                <button class="btn-adjust btn-minus" data-ingredient="sugar" data-action="decrease">−</button>
+                                <span class="recipe-value" id="recipe-sugar">4</span>
+                                <button class="btn-adjust btn-plus" data-ingredient="sugar" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <div class="recipe-item">
+                            <span class="recipe-label">💧 水(杯)</span>
+                            <div class="recipe-control">
+                                <button class="btn-adjust btn-minus" data-ingredient="water" data-action="decrease">−</button>
+                                <span class="recipe-value" id="recipe-water">6</span>
+                                <button class="btn-adjust btn-plus" data-ingredient="water" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <div class="recipe-item">
+                            <span class="recipe-label">🧊 冰块</span>
+                            <div class="recipe-control">
+                                <button class="btn-adjust btn-minus" data-ingredient="ice" data-action="decrease">−</button>
+                                <span class="recipe-value" id="recipe-ice">4</span>
+                                <button class="btn-adjust btn-plus" data-ingredient="ice" data-action="increase">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recipe-quality">
+                        <span>配方评分：</span>
+                        <span id="recipe-score" class="score-value">★★★☆☆</span>
+                    </div>
+                </div>
+
+                <!-- 定价卡片 -->
+                <div class="card pricing-card">
+                    <h2 class="card-title">💰 定价</h2>
+                    <div class="pricing-control">
+                        <button class="btn-adjust btn-minus btn-large" id="price-decrease">−</button>
+                        <div class="price-display">
+                            <span class="price-currency">$</span>
+                            <span id="price-value" class="price-amount">1.00</span>
+                            <span class="price-unit">/杯</span>
+                        </div>
+                        <button class="btn-adjust btn-plus btn-large" id="price-increase">+</button>
+                    </div>
+                    <div class="price-hint" id="price-hint">价格适中</div>
+                </div>
+
+                <!-- 库存概览 -->
+                <div class="card inventory-preview">
+                    <h2 class="card-title">📦 库存</h2>
+                    <div class="inventory-grid">
+                        <div class="inv-item"><span>🍋</span><span id="inv-lemons">30</span></div>
+                        <div class="inv-item"><span>🍬</span><span id="inv-sugar">40</span></div>
+                        <div class="inv-item"><span>🧊</span><span id="inv-ice">50</span></div>
+                        <div class="inv-item"><span>🥤</span><span id="inv-cups">20</span></div>
+                    </div>
+                    <div class="inv-capacity">
+                        可制作 <span id="max-cups" class="highlight">5</span> 杯
+                    </div>
+                </div>
+
+                <!-- 开始售卖按钮 -->
+                <button class="btn-primary btn-sell" id="btn-start-selling">
+                    <span class="btn-icon">🍋</span>
+                    <span>开始今天的营业！</span>
+                </button>
+
+                <!-- 广告奖励区 -->
+                <div class="card reward-card">
+                    <h2 class="card-title">🎁 免费奖励</h2>
+                    <div class="reward-buttons">
+                        <button class="btn-reward" id="btn-reward-coins">
+                            <span class="reward-icon">📺</span>
+                            <span>看广告得 <strong>100金币</strong></span>
+                        </button>
+                        <button class="btn-reward" id="btn-reward-boost">
+                            <span class="reward-icon">📺</span>
+                            <span>看广告 <strong>双倍销售2分钟</strong></span>
+                        </button>
+                        <button class="btn-reward" id="btn-reward-supply">
+                            <span class="reward-icon">📺</span>
+                            <span>看广告 <strong>免费补充原料</strong></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 售卖动画页面 -->
+            <section id="page-selling" class="page">
+                <div class="selling-animation">
+                    <div class="selling-stand">🏪</div>
+                    <div class="selling-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="selling-progress-bar"></div>
+                        </div>
+                        <p id="selling-status">营业中...</p>
+                    </div>
+                    <div class="selling-stats">
+                        <div class="sell-stat">
+                            <span class="sell-stat-label">已售出</span>
+                            <span class="sell-stat-value" id="sold-count">0</span>
+                            <span class="sell-stat-unit">杯</span>
+                        </div>
+                        <div class="sell-stat">
+                            <span class="sell-stat-label">收入</span>
+                            <span class="sell-stat-value" id="sell-income">$0</span>
+                        </div>
+                    </div>
+                    <div class="customer-feed" id="customer-feed"></div>
+                </div>
+            </section>
+
+            <!-- 日结算页面 -->
+            <section id="page-summary" class="page">
+                <div class="summary-card">
+                    <h2>📊 今日结算</h2>
+                    <div class="summary-icon">🍋</div>
+                    <div class="summary-grid">
+                        <div class="summary-row">
+                            <span>售出杯数</span>
+                            <span id="summary-sold" class="summary-val">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>总收入</span>
+                            <span id="summary-income" class="summary-val highlight">$0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>原料成本</span>
+                            <span id="summary-cost" class="summary-val">$0</span>
+                        </div>
+                        <div class="summary-row summary-profit">
+                            <span>净利润</span>
+                            <span id="summary-profit" class="summary-val">$0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>顾客满意度</span>
+                            <span id="summary-satisfaction" class="summary-val">0%</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>声望变化</span>
+                            <span id="summary-reputation" class="summary-val">+0</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="btn-next-day">
+                        <span>迎接新的一天 →</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 商店页面 -->
+            <section id="page-shop" class="page">
+                <div class="shop-section">
+                    <h2 class="section-title">🛒 购买原料</h2>
+                    <div class="shop-grid" id="supply-shop"></div>
+                </div>
+                <div class="shop-section">
+                    <h2 class="section-title">⬆️ 升级摊位</h2>
+                    <div class="shop-grid" id="upgrade-shop"></div>
+                </div>
+            </section>
+
+            <!-- 统计页面 -->
+            <section id="page-stats" class="page">
+                <div class="card">
+                    <h2 class="card-title">📈 经营统计</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">总营业天数</span>
+                            <span class="stat-value" id="stat-days">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">总收入</span>
+                            <span class="stat-value" id="stat-income">$0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">总售出</span>
+                            <span class="stat-value" id="stat-sold">0杯</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">最高日收入</span>
+                            <span class="stat-value" id="stat-best">$0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2 class="card-title">🏆 成就</h2>
+                    <div class="achievements-grid" id="achievements-list"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">主页</span>
+            </button>
+            <button class="nav-item" data-page="shop">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-label">商店</span>
+            </button>
+            <button class="nav-item" data-page="stats">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">统计</span>
+            </button>
+        </nav>
+
+        <!-- 底部广告位 -->
+        <div class="ad-banner-space" id="ad-banner-space">
+            <span class="ad-placeholder-text">广告位</span>
+        </div>
+
+        <!-- 页脚链接 -->
+        <div class="footer-links">
+            <a href="privacy.html" class="footer-link">隐私政策</a>
+            <span class="footer-sep">|</span>
+            <a href="terms.html" class="footer-link">服务条款</a>
+        </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- 模态框 -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none;">
+        <div class="modal-content" id="modal-content"></div>
+    </div>
+
+    <script src="cordova.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/error-handler.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game-engine.js"></script>
+    <script src="js/ad-manager.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/shop.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

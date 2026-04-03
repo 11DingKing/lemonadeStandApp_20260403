@@ -1,0 +1,44 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cordova
+frontend-app/platforms/
+frontend-app/plugins/
+frontend-app/.gradle/
+
+# Android
+*.apk
+*.aab
+*.dex
+*.class
+*.keystore
+*.jks
+local.properties
+
+# Build
+build/
+dist/
+*.tgz
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
